@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Report Issue</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+<h2>Report Water Leakage</h2>
+
+<form method="POST"enctype="multipart/form-data">
+
+<input type="text" name="name"
+placeholder="Name" required>
+
+<input type="text" name="phone"
+placeholder="phone" required>
+
+<input type="text" name="location"
+placeholder="location" required>
+
+<textarea name="description" rows="5"
+placeholder="Describe the problem"></textarea>
+
+<input type="file" name="image">
+
+<button type="submit">
+Submit Complaint
+</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
