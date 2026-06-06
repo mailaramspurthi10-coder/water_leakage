@@ -1,0 +1,7 @@
+title = "Water Leakage Reporting Portal Gitleaks Configuration"
+
+[allowlist]
+description = "Allow documented placeholder values only"
+regexes = [
+  '''change-this-in-production''',
+]

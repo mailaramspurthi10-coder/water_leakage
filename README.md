@@ -1,71 +1,68 @@
-Water Leakage Reporting Portal
-📌 Overview
-The Water Leakage Reporting Portal is a web-based platform designed to help citizens and organizations report water leakages quickly and efficiently. The system ensures timely communication with authorities, promotes water conservation, and reduces infrastructure damage.
+# Water Leakage Reporting Portal
 
-🚀 Features
-Leakage Reporting: Users can submit detailed reports with location, description, and optional photos.
+## Overview
 
-Real-Time Tracking: Authorities can monitor reported cases and update their status.
+The Water Leakage Reporting Portal is a Flask web application for reporting, tracking, and managing water leakage complaints. Citizens can submit leakage details, including location, description, and an optional image. Administrators can review reports and update their status.
 
-Geo-Location Integration: Automatic location detection for accurate reporting.
+## Features
 
-User Dashboard: Track submitted reports and view resolution progress.
+- Submit water leakage complaints.
+- Store reports in a SQLite database using SQLAlchemy.
+- Upload optional leakage images.
+- Track reports by user ID.
+- Update complaint status as `Pending`, `In Progress`, or `Resolved`.
 
-Admin Panel: Manage reports, assign tasks, and generate analytics.
+## Tech Stack
 
-🛠️ Tech Stack
-Frontend: React.js / Angular
+- Python
+- Flask
+- Flask-SQLAlchemy
+- SQLite
+- HTML and CSS templates
 
-Backend: Node.js / Express
+## Project Structure
 
-Database: MongoDB / PostgreSQL
+```text
+leakage_portal/
+|-- app.py
+|-- models/
+|   `-- report.py
+|-- routes/
+|   `-- report_routes.py
+|-- static/
+|-- templates/
+|-- tests/
+|-- uploads/
+`-- utils/
+```
 
-Authentication: JWT / OAuth
+## Installation
 
-Deployment: Docker / Kubernetes
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+flask run
+```
 
-📂 Project Structure
-Code
-water-leakage-portal/
-│── frontend/        # React/Angular UI
-│── backend/         # Node.js/Express API
-│── database/        # Schema & migrations
-│── docs/            # Documentation
-│── tests/           # Unit & integration tests
-│── README.md        # Project overview
-⚙️ Installation
-Clone the repository:
+The app starts at `http://127.0.0.1:5000`.
 
-bash
-git clone https://github.com/your-repo/water-leakage-portal.git
-Navigate to the project folder:
+## API Routes
 
-bash
-cd water-leakage-portal
-Install dependencies:
+- `GET /` - health message.
+- `POST /report` - submit a leakage report.
+- `GET /my_reports/<user_id>` - list reports for a user.
+- `PUT /update_report/<report_id>` - update report status.
 
-bash
-npm install
-Start the development server:
+## Quality Checks
 
-bash
-npm run dev
-🌍 Usage
-Citizens can log in and report water leakages.
+```bash
+pip install -r requirements-dev.txt
+ruff check .
+pytest
+bandit -c pyproject.toml -r .
+```
 
-Authorities can view, assign, and resolve cases.
+## License
 
-Analytics dashboard provides insights into leakage hotspots.
-
-📊 Future Enhancements
-Mobile App for on-the-go reporting.
-
-AI-based Prediction of leakage-prone areas.
-
-IoT Sensor Integration for automated detection.
-
-🤝 Contributing
-Contributions are welcome! Please fork the repo, create a branch, and submit a pull request.
-
-📜 License
-This project is licensed under the MIT License.
+This project is licensed under the GNU Affero General Public License v3.0 or later. See `LICENSE` for details.

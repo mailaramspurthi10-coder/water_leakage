@@ -1,0 +1,6 @@
+rules:
+  - id: flask-debug-mode
+    pattern: app.run(debug=True)
+    message: Do not enable Flask debug mode in production.
+    severity: WARNING
+    languages: [python]

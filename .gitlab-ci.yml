@@ -1,0 +1,61 @@
+stages:
+  - test
+  - security
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+cache:
+  paths:
+    - .cache/pip
+
+quality:
+  image: python:3.13-slim
+  stage: test
+  before_script:
+    - python --version
+    - pip install --upgrade pip
+    - pip install -r requirements-dev.txt
+  script:
+    - ruff check .
+    - ruff format --check .
+    - mypy .
+    - flake8 .
+    - pylint app.py models routes utils
+    - vulture app.py models routes utils
+    - pre-commit run pyupgrade --all-files
+
+tests:
+  image: python:3.13-slim
+  stage: test
+  before_script:
+    - python --version
+    - pip install --upgrade pip
+    - pip install -r requirements-dev.txt
+  script:
+    - pytest --cov=. --cov-report=term-missing --cov-fail-under=50
+
+security-python:
+  image: python:3.13-slim
+  stage: security
+  before_script:
+    - python --version
+    - pip install --upgrade pip
+    - pip install -r requirements-dev.txt
+  script:
+    - bandit -c pyproject.toml -r .
+    - pip-audit -r requirements.txt
+
+semgrep:
+  image: semgrep/semgrep:latest
+  stage: security
+  script:
+    - semgrep --config auto .
+
+secret-scanning:
+  image:
+    name: zricethezav/gitleaks:latest
+    entrypoint: [""]
+  stage: security
+  script:
+    - gitleaks detect --source . --no-git --redact

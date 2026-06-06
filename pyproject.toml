@@ -1,0 +1,72 @@
+[project]
+name = "leakage-portal"
+version = "0.1.0"
+description = "A Flask portal for reporting, tracking, and managing water leakage complaints."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "AGPL-3.0-or-later" }
+dependencies = [
+    "Flask==3.1.1",
+    "Flask-SQLAlchemy==3.1.1",
+    "Werkzeug==3.1.3",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+exclude = [
+    ".git",
+    ".venv",
+    "venv",
+    "__pycache__",
+    "instance",
+    "uploads",
+    "leakage_portal",
+]
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "UP", "W"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_return_any = true
+warn_unused_configs = true
+check_untyped_defs = true
+exclude = "^(leakage_portal|instance|uploads)/"
+
+[tool.bandit]
+exclude_dirs = ["tests", ".venv", "venv", "instance", "uploads", "leakage_portal"]
+skips = ["B101"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=. --cov-report=term-missing --cov-fail-under=50"
+
+[tool.coverage.run]
+branch = true
+source = ["."]
+omit = [
+    "tests/*",
+    ".venv/*",
+    "venv/*",
+    "leakage_portal/*",
+]
+
+[tool.coverage.report]
+fail_under = 50
+show_missing = true
+
+[tool.pylint.main]
+ignore = [".venv", "venv", "instance", "uploads"]
+
+[tool.pylint.messages_control]
+disable = [
+    "missing-module-docstring",
+    "missing-class-docstring",
+    "missing-function-docstring",
+]
+
+[tool.vulture]
+paths = ["app.py", "models", "routes", "utils"]
+min_confidence = 80
