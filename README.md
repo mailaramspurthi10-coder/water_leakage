@@ -59,9 +59,23 @@ The app starts at `http://127.0.0.1:5000`.
 ```bash
 pip install -r requirements-dev.txt
 ruff check .
+ruff format --check .
+mypy .
 pytest
-bandit -c pyproject.toml -r .
 ```
+
+## Specification Driven Development
+
+New features should follow the project Spec-Kit workflow before implementation:
+
+1. Constitution: Review `.specify/memory/constitution.md` for coding, documentation, testing, security, Git, pull request, and review rules.
+2. Specify: Create a feature folder under `specs/` and write `spec.md` from `.specify/templates/spec-template.md`.
+3. Clarify: Resolve open questions in the specification before planning the implementation.
+4. Plan: Create `plan.md` from `.specify/templates/plan-template.md` and document the technical approach, affected files, validation steps, and risks.
+5. Tasks: Create `tasks.md` from `.specify/templates/tasks-template.md` and break the work into reviewable implementation and verification tasks.
+6. Implement: Make the scoped code changes, update documentation, and run `ruff check .`, `ruff format --check .`, `mypy .`, and `pytest`.
+
+Feature specifications should also include supporting files such as `data-model.md` and `research.md` when a change affects data storage, workflows, security, or user-facing behavior.
 
 ## License
 
