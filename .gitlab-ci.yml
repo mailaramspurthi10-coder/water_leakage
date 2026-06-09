@@ -3,6 +3,8 @@ stages:
   - format
   - type_check
   - test
+  - coverage
+  - security
 
 variables:
   PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
@@ -23,6 +25,8 @@ lint:
   stage: lint
   script:
     - ruff check .
+    - flake8 .
+    - pylint app.py models routes utils
 
 format:
   extends: .python_setup
@@ -41,3 +45,29 @@ test:
   stage: test
   script:
     - pytest
+
+coverage:
+  extends: .python_setup
+  stage: coverage
+  script:
+    - pytest --cov=. --cov-report=term-missing --cov-report=xml:coverage.xml --cov-fail-under=50
+  artifacts:
+    when: always
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage.xml
+    paths:
+      - coverage.xml
+
+dependency_audit:
+  extends: .python_setup
+  stage: security
+  script:
+    - pip-audit -r requirements.txt
+
+semgrep:
+  image: semgrep/semgrep:latest
+  stage: security
+  script:
+    - semgrep --config .semgrep.yml .

@@ -64,6 +64,50 @@ mypy .
 pytest
 ```
 
+### Running Tests
+
+Run the test suite with:
+
+```bash
+pytest
+```
+
+### Running Coverage
+
+Generate terminal and XML coverage reports with the enforced threshold:
+
+```bash
+pytest --cov=. --cov-report=term-missing --cov-report=xml:coverage.xml --cov-fail-under=50
+```
+
+The XML report is written to `coverage.xml` for GitLab coverage reporting.
+
+### Running Lint Checks
+
+Run the configured lint tools with:
+
+```bash
+ruff check .
+flake8 .
+pylint app.py models routes utils
+```
+
+Check formatting with:
+
+```bash
+ruff format --check .
+```
+
+### Running Security Scans
+
+Run dependency and static security scans with:
+
+```bash
+pip-audit -r requirements.txt
+semgrep --config .semgrep.yml .
+bandit -c pyproject.toml -r .
+```
+
 ## Specification Driven Development
 
 New features should follow the project Spec-Kit workflow before implementation:
