@@ -13,7 +13,7 @@ def submit_report():
         image_path = save_image(request.files["image"])
 
     report = Report(
-        user_id=request.form.get("user_id"),
+        user_id="test_user",   # Temporary user ID
         location=request.form.get("location"),
         description=request.form.get("description"),
         image=image_path
