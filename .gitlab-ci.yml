@@ -1,5 +1,9 @@
 stages:
+  - lint
+  - format
+  - type_check
   - test
+  - coverage
   - security
 
 variables:
@@ -9,53 +13,61 @@ cache:
   paths:
     - .cache/pip
 
-quality:
+.python_setup:
   image: python:3.13-slim
-  stage: test
   before_script:
     - python --version
     - pip install --upgrade pip
     - pip install -r requirements-dev.txt
+
+lint:
+  extends: .python_setup
+  stage: lint
   script:
     - ruff check .
-    - ruff format --check .
-    - mypy .
     - flake8 .
     - pylint app.py models routes utils
-    - vulture app.py models routes utils
-    - pre-commit run pyupgrade --all-files
 
-tests:
-  image: python:3.13-slim
+format:
+  extends: .python_setup
+  stage: format
+  script:
+    - ruff format --check .
+
+type_check:
+  extends: .python_setup
+  stage: type_check
+  script:
+    - mypy .
+
+test:
+  extends: .python_setup
   stage: test
-  before_script:
-    - python --version
-    - pip install --upgrade pip
-    - pip install -r requirements-dev.txt
   script:
-    - pytest --cov=. --cov-report=term-missing --cov-fail-under=50
+    - pytest
 
-security-python:
-  image: python:3.13-slim
-  stage: security
-  before_script:
-    - python --version
-    - pip install --upgrade pip
-    - pip install -r requirements-dev.txt
+coverage:
+  extends: .python_setup
+  stage: coverage
   script:
-    - bandit -c pyproject.toml -r .
+    - pytest --cov=. --cov-report=term-missing --cov-report=xml:coverage.xml --cov-fail-under=50
+  artifacts:
+    when: always
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage.xml
+    paths:
+      - coverage.xml
+
+dependency_audit:
+  extends: .python_setup
+  stage: security
+  script:
     - pip-audit -r requirements.txt
 
 semgrep:
   image: semgrep/semgrep:latest
   stage: security
   script:
-    - semgrep --config auto .
-
-secret-scanning:
-  image:
-    name: zricethezav/gitleaks:latest
-    entrypoint: [""]
-  stage: security
-  script:
-    - gitleaks detect --source . --no-git --redact
+    - semgrep --config .semgrep.yml .

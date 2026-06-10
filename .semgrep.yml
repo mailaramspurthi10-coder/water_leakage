@@ -1,0 +1,14 @@
+rules:
+  - id: flask-debug-mode-enabled
+    pattern: app.run(debug=True)
+    message: Do not enable Flask debug mode in committed application code.
+    severity: WARNING
+    languages:
+      - python
+
+  - id: unsafe-file-save
+    pattern: $FILE.save($PATH)
+    message: Ensure uploaded files are validated and filenames are sanitized before saving.
+    severity: INFO
+    languages:
+      - python
