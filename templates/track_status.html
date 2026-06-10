@@ -1,35 +1,59 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Track Status</title>
-<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>Track Status</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
 
 <div class="container">
 
-<h2>Track Complaint</h2>
+    <h2>Track Complaint</h2>
 
-<form>
+    <form method="POST">
 
-<input type="text"
-placeholder="Enter Complaint ID">
+        <input
+            type="text"
+            name="report_id"
+            placeholder="Enter Complaint ID"
+            required>
 
-<button type="submit">
-Check Status
-</button>
+        <button type="submit">
+            Check Status
+        </button>
 
-</form>
+    </form>
 
-<div class="card">
+    {% if report %}
 
-<h3>Sample Result</h3>
+    <div class="card">
 
-<p>Complaint ID : WL1001</p>
+        <h3>Complaint Details</h3>
 
-<p>Status : Under Review</p>
+        <p>
+            <strong>Report ID:</strong>
+            {{ report.report_id }}
+        </p>
 
-</div>
+        <p>
+            <strong>Status:</strong>
+            {{ report.status }}
+        </p>
+
+        <p>
+            <strong>Location:</strong>
+            {{ report.location }}
+        </p>
+
+        <p>
+            <strong>Description:</strong>
+            {{ report.description }}
+        </p>
+
+    </div>
+
+    {% endif %}
 
 </div>
 
