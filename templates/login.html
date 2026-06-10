@@ -1,41 +1,39 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Home</title>
-<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
 
-<header>
-<h1>Water Leakage Reporting Portal</h1>
-</header>
-
 <div class="container">
 
-<h2>Welcome</h2>
+    <h2>Login</h2>
 
-<p>
-Report water leakage issues and track their status online.
-</p>
+    <form method="POST">
 
-<br>
+        <input
+            type="text"
+            name="username"
+            placeholder="Enter Username"
+            required>
 
-<a href="/report">
-<button>Report Issue</button>
-</a>
+        <input
+            type="password"
+            name="password"
+            placeholder="Enter Password"
+            required>
 
-<a href="/track">
-<button>Track Status</button>
-</a>
+        <button type="submit">
+            Login
+        </button>
 
-<a href="/login">
-<button>Login</button>
-</a>
+    </form>
 
-</div>
+    <br>
 
-<div class="footer">
-Water Leakage Reporting Portal
+    <a href="/">Back to Home</a>
+
 </div>
 
 </body>
