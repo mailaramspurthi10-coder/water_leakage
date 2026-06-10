@@ -1,8 +1,9 @@
-from flask import Blueprint, request, jsonify
+from flask import Blueprint, request, jsonify, render_template
 from models.report import Report, db
 from utils.image_handler import save_image
 
 report_bp = Blueprint("report_bp", __name__)
+
 
 @report_bp.route("/report", methods=["POST"])
 def submit_report():
@@ -13,7 +14,7 @@ def submit_report():
         image_path = save_image(request.files["image"])
 
     report = Report(
-        user_id="test_user",   # Temporary user ID
+        user_id="test_user",  # Temporary user ID
         location=request.form.get("location"),
         description=request.form.get("description"),
         image=image_path
@@ -22,10 +23,11 @@ def submit_report():
     db.session.add(report)
     db.session.commit()
 
-    return jsonify({
-        "message": "Report submitted successfully",
-        "report": report.to_dict()
-    }), 201
+    return render_template(
+        "success.html",
+        report_id=report.report_id,
+        status=report.status
+    )
 
 
 @report_bp.route("/my_reports/<user_id>", methods=["GET"])
